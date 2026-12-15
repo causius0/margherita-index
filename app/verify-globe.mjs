@@ -10,6 +10,10 @@ const errors = [];
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', (e) => errors.push('PAGEERROR: ' + e.message));
 await page.goto('http://localhost:8138/', { waitUntil: 'networkidle', timeout: 60000 });
+// The globe is lazy: it mounts only once the map section nears the viewport. Assert that, then scroll.
+const before = await page.evaluate(() => document.querySelectorAll('#globemap canvas').length);
+console.log('BEFORE_SCROLL_CANVASES:', before, before === 0 ? '(lazy, as intended)' : '(NOT lazy)');
+await page.evaluate(() => document.querySelector('#world')?.scrollIntoView());
 await page.waitForTimeout(9000);
 const info = await page.evaluate(() => ({
   canvases: document.querySelectorAll('canvas').length,

@@ -13,6 +13,7 @@ page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text().slice(0
 page.on('pageerror', (e) => errs.push('PAGEERROR: ' + e.message.slice(0, 200)));
 const t0 = Date.now();
 await page.goto(URL, { waitUntil: 'networkidle', timeout: 60000 });
+await page.evaluate(() => document.querySelector('#world')?.scrollIntoView()); // the globe mounts lazily
 await page.waitForTimeout(9000);
 R.push(['load_ms', Date.now() - t0]);
 R.push(['console_errors', errs]);
@@ -48,6 +49,7 @@ R.push(['globe_canvas_after_sorts', await q('#globemap canvas')]);
 
 // 3. currency toggle math
 await page.reload({ waitUntil: 'networkidle' });
+await page.evaluate(() => document.querySelector('#world')?.scrollIntoView());
 await page.waitForTimeout(9000);
 const ccy = await page.evaluate(() => {
   const first = () => document.querySelector('#data tbody tr td.num')?.textContent;
@@ -76,7 +78,7 @@ await page.evaluate(() => {
 });
 await page.waitForTimeout(400);
 R.push(['detail_after_moscow_click', (await page.evaluate(() => document.querySelector('#detail h2')?.textContent ?? 'NONE')).slice(0, 60)]);
-R.push(['detail_moscow_stats', (await page.evaluate(() => document.querySelector('#detail .statgrid')?.innerText ?? '')).replace(/\n/g, ' ').slice(0, 200)]);
+R.push(['detail_moscow_stats', (await page.evaluate(() => document.querySelector('#detail .facts, #detail .summary')?.innerText ?? '')).replace(/\n/g, ' ').slice(0, 200)]);
 await page.click('#dclose');
 await page.waitForTimeout(300);
 R.push(['detail_after_close', (await page.evaluate(() => document.querySelector('#detail')?.textContent ?? '')).slice(0, 80)]);
@@ -99,6 +101,7 @@ R.push(['wages', wages]);
 // 7. mobile overflow
 const mob = await browser.newPage({ viewport: { width: 390, height: 844 } });
 await mob.goto(URL, { waitUntil: 'networkidle', timeout: 60000 });
+await mob.evaluate(() => document.querySelector('#world')?.scrollIntoView());
 await mob.waitForTimeout(9000);
 R.push(['mobile_scrollW_vs_inner', await mob.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth])]);
 R.push(['mobile_globe_canvas', await mob.evaluate(() => document.querySelectorAll('#globemap canvas').length)]);

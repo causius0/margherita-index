@@ -16,12 +16,12 @@ const NUMERIC_TO_ISO: Record<string, string> = {
 };
 
 function colorFor(v: number | undefined): string {
-  if (v === undefined) return '#d8d2c4'; // no data: stone grey
-  if (Math.abs(v) < 0.5) return '#c9a227'; // base: gold
+  if (v === undefined) return '#e2dbcd'; // no data: stone
+  if (Math.abs(v) < 0.5) return '#b8901a'; // base: gold
   // Diverging scale: cream -> pomodoro when pricier than Naples, cream -> basil when cheaper.
   const t = Math.min(1, Math.abs(v) / (v > 0 ? 120 : 60));
-  const c0 = [246, 241, 232];
-  const c1 = v > 0 ? [181, 52, 31] : [62, 112, 74];
+  const c0 = [244, 239, 230];
+  const c1 = v > 0 ? [178, 58, 34] : [62, 112, 74];
   const c = c0.map((a, i) => Math.round(a + (c1[i] - a) * t));
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 }
@@ -66,17 +66,18 @@ export async function mountGlobe(
     return { ...p, price: o.price, currency: o.currency };
   });
 
-  const w = Math.max(320, el.clientWidth || 640);
+  const w = Math.max(300, el.clientWidth || 640);
+  const h = w < 640 ? Math.round(w * 0.95) : 560;
   const globe: GlobeInstance = new Globe(el, { animateIn: false });
   // Open on Europe, where most priced cities cluster; auto-rotate takes over.
   globe.pointOfView({ lat: 34, lng: 12, altitude: 2.1 });
   const mat = globe.globeMaterial() as unknown as {
     color: { set: (c: string) => void };
   };
-  mat.color.set('#efe7d6'); // parchment oceans to match the page
+  mat.color.set('#ebe4d6'); // paper oceans to match the page
   globe
     .width(w)
-    .height(420)
+    .height(h)
     .backgroundColor('rgba(0,0,0,0)')
     .showAtmosphere(false)
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -84,7 +85,7 @@ export async function mountGlobe(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .polygonCapColor((d: any) => colorFor(byIso.get(NUMERIC_TO_ISO[String(d.id).padStart(3, '0')])))
     .polygonSideColor(() => 'rgba(0,0,0,0)')
-    .polygonStrokeColor(() => '#1c1714')
+    .polygonStrokeColor(() => 'rgba(27,23,20,0.55)')
     .polygonsTransitionDuration(0)
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .onPolygonClick((d: any) => {
@@ -96,8 +97,8 @@ export async function mountGlobe(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .pointsData(dots as any)
     .pointAltitude(0.015)
-    .pointRadius(0.55)
-    .pointColor(() => '#b5341f')
+    .pointRadius(0.45)
+    .pointColor(() => '#1b1714')
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .pointLabel((d: any) => `${d.name} · ${d.city} — ${fmtNum(d.price)} ${d.currency}`)
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
