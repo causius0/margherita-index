@@ -82,6 +82,7 @@ function render(): void {
         <div class="globe-legend">
           <span><i class="swatch" style="background:#c9a227"></i>Naples base</span>
           <span><i class="swatch" style="background:#b5341f"></i>pricier than Naples</span>
+          <span><i class="swatch" style="background:#3e704a"></i>cheaper than Naples</span>
           <span><i class="swatch dot"></i>priced pizzeria: hover for name, click for market</span>
         </div>
       </div>

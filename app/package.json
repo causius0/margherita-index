@@ -7,7 +7,8 @@
     "dev": "vite",
     "check": "tsc --noEmit",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:site": "tsc && vite build --base=/pizza-index/"
   },
   "devDependencies": {
     "@types/topojson-client": "^3.1.5",

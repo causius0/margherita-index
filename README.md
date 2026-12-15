@@ -5,8 +5,14 @@ One identical product — a Margherita at an AVPN-certified pizzeria — priced 
 over/under valuation vs market FX), Italian certification as the uniformity
 guarantee instead of a chain.
 
-**Live:** production deploys from `main` via Vercel (git-connected).
-**Repo:** `https://github.com/causius0/margherita-index`
+**Live:** https://causio.xyz/pizza-index (also https://causio.si/pizza-index), served by the
+personal website on Fly.io.
+**Repo:** `https://github.com/causius0/margherita-index` (data archive + history).
+
+> **Canonical source (since v0.4.0, 2026-12-14):** the published app lives vendored in the
+> private personal-website repo at `personalwebsite/pizza-index/`, built in its Dockerfile with
+> `npm run build:site` (Vite base `/pizza-index/`). Make app/data changes there first, then copy
+> `pizza-index/` back to `app/` here so this archive stays in step.
 
 ## What's in the app (`app/`, TypeScript + Vite, no backend)
 
@@ -29,8 +35,10 @@ guarantee instead of a chain.
   each: website, certification URL, menu source URL, date, confidence.
 - `data/avpn-members.json` — 886 AVPN members scraped from
   `pizzanapoletana.org/en/associati` (Sep 2026), bundled into the app.
-- FX: ECB euro reference rates 2026-09-03; indicative crosses labeled as such;
-  RUB via Central Bank of Russia (ECB suspended it).
+- FX: ECB euro reference rates 2026-12-14. Non-ECB: RUB from the Central Bank of Russia
+  (ECB suspended it), RSD from the National Bank of Serbia, ARS from BCRA, COP via BanRep TRM
+  x ECB EURUSD; pegs and indicative crosses (KWD, CLP, AED, QAR) labeled as such.
+- Menu prices observed Sep 2026; 7 HIGH-confidence menus re-checked unchanged 2026-12-14.
 - Italy enters as three cities: Naples (base), Rome, Milan.
 
 ## Dev
@@ -39,13 +47,17 @@ guarantee instead of a chain.
 cd app
 npm install
 npm run dev      # local dev server with HMR
-npm run build    # production bundle into app/dist/
+npm run check    # tsc --noEmit
+npm run build    # production bundle into app/dist/ (base /)
+npm run build:site  # bundle for causio.xyz/pizza-index (base /pizza-index/)
 node audit.mjs         # headless-Chrome component audit (needs local Chrome)
 node verify-globe.mjs  # globe mount/paint check
 ```
 
 ## Deploy
 
-Vercel project `pizza-index` is git-connected: push to `main` → production.
+Production is causio.xyz/pizza-index (personal website, Fly.io): see the canonical-source note above.
+The Vercel project `pizza-index` is still git-connected and mirrors this repo at
+https://pizza-index-lilac.vercel.app (push to `main` → redeploy) until the owner decides to keep or delete it.
 Manual: `npx vercel --prod` from repo root (`vercel.json` builds `app/`, serves
 `app/dist/`). Static fallback: upload `app/dist/` anywhere.

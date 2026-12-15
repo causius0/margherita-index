@@ -18,9 +18,10 @@ const NUMERIC_TO_ISO: Record<string, string> = {
 function colorFor(v: number | undefined): string {
   if (v === undefined) return '#d8d2c4'; // no data: stone grey
   if (Math.abs(v) < 0.5) return '#c9a227'; // base: gold
-  const t = Math.min(1, Math.abs(v) / 120); // cream -> pomodoro
+  // Diverging scale: cream -> pomodoro when pricier than Naples, cream -> basil when cheaper.
+  const t = Math.min(1, Math.abs(v) / (v > 0 ? 120 : 60));
   const c0 = [246, 241, 232];
-  const c1 = [181, 52, 31];
+  const c1 = v > 0 ? [181, 52, 31] : [62, 112, 74];
   const c = c0.map((a, i) => Math.round(a + (c1[i] - a) * t));
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 }
