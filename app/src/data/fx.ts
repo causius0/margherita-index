@@ -1,43 +1,45 @@
-// FX reference: ECB euro reference rates, 4 Sep 2026 (EUR base) + indicative crosses.
-// Units: foreign currency per 1 EUR.
+// FX reference: ECB euro reference rates, 2026-12-14 (EUR base) + official non-ECB rates and labeled crosses.
+// Units: foreign currency per 1 EUR (e.g. GBP 0.84 = 0.84 pounds buy one euro).
+// Non-ECB sources: RUB from the Central Bank of Russia, RSD from the National Bank of Serbia,
+// ARS from BCRA, COP via Banco de la Republica TRM x ECB EURUSD; pegs/indicatives are labeled.
 
 export interface FxEntry {
   perEur: number;
   src: string;
 }
 
-export const FX_DATE = '2026-09-04';
+export const FX_DATE = '2026-12-14';
 
 export const FX: Record<string, FxEntry> = {
   EUR: { perEur: 1, src: 'base' },
-  GBP: { perEur: 0.85898, src: 'ECB 2026-09-04' },
-  USD: { perEur: 1.1622, src: 'ECB 2026-09-04' },
-  CAD: { perEur: 1.6038, src: 'ECB 2026-09-04' },
-  BRL: { perEur: 5.9405, src: 'ECB 2026-09-04' },
-  CNY: { perEur: 7.7994, src: 'ECB 2026-09-04' },
-  SEK: { perEur: 11.1005, src: 'ECB 2026-09-04' },
-  DKK: { perEur: 7.4747, src: 'ECB 2026-09-04' },
-  PLN: { perEur: 4.3148, src: 'ECB 2026-09-04' },
-  CZK: { perEur: 24.189, src: 'ECB 2026-09-04' },
-  HUF: { perEur: 363.28, src: 'ECB 2026-09-04' },
-  RON: { perEur: 5.2530, src: 'ECB 2026-09-04' },
-  AUD: { perEur: 1.6134, src: 'ECB 2026-09-04' },
-  NZD: { perEur: 1.9755, src: 'ECB 2026-09-04' },
-  NOK: { perEur: 10.8035, src: 'ECB 2026-09-04' },
-  CHF: { perEur: 0.9405, src: 'ECB 2026-09-04' },
-  RSD: { perEur: 117.2, src: 'indicative (NBS ~117.2)' },
-  TRY: { perEur: 56.2995, src: 'ECB 2026-09-04' },
-  JPY: { perEur: 181.59, src: 'ECB 2026-09-04' },
-  KWD: { perEur: 2.80, src: 'indicative (KWD peg ~3.25 USD, EURUSD 1.1622)' },
-  THB: { perEur: 38.260, src: 'ECB 2026-09-04' },
-  SGD: { perEur: 1.4724, src: 'ECB 2026-09-04' },
-  MYR: { perEur: 4.7005, src: 'ECB 2026-09-04' },
-  COP: { perEur: 4590, src: 'indicative (EURUSD 1.1622 x USDCOP ~3950)' },
-  CLP: { perEur: 1103, src: 'indicative (EURUSD 1.1622 x USDCLP ~950)' },
-  ARS: { perEur: 1568, src: 'indicative (EURUSD 1.1622 x USDARS ~1350)' },
-  AED: { perEur: 4.268, src: 'indicative (EURUSD 1.1622 x 3.6725 peg)' },
-  QAR: { perEur: 4.23, src: 'indicative (EURUSD 1.1622 x 3.64 peg)' },
-  RUB: { perEur: 97.44, src: 'CBR official 25 Aug 2026 (ECB suspended RUB)' },
+  GBP: { perEur: 0.83538, src: 'ECB 2026-12-14' },
+  USD: { perEur: 1.0754, src: 'ECB 2026-12-14' },
+  CAD: { perEur: 1.5507, src: 'ECB 2026-12-14' },
+  BRL: { perEur: 6.2002, src: 'ECB 2026-12-14' },
+  CNY: { perEur: 7.1966, src: 'ECB 2026-12-14' },
+  SEK: { perEur: 11.2915, src: 'ECB 2026-12-14' },
+  DKK: { perEur: 7.4754, src: 'ECB 2026-12-14' },
+  PLN: { perEur: 4.4663, src: 'ECB 2026-12-14' },
+  CZK: { perEur: 24.515, src: 'ECB 2026-12-14' },
+  HUF: { perEur: 368.15, src: 'ECB 2026-12-14' },
+  RON: { perEur: 5.3487, src: 'ECB 2026-12-14' },
+  AUD: { perEur: 1.6583, src: 'ECB 2026-12-14' },
+  NZD: { perEur: 2.0043, src: 'ECB 2026-12-14' },
+  NOK: { perEur: 10.7695, src: 'ECB 2026-12-14' },
+  CHF: { perEur: 0.9306, src: 'ECB 2026-12-14' },
+  RSD: { perEur: 117.7475, src: 'NBS middle rate 2026-12-14 (list #238)' },
+  TRY: { perEur: 55.0944, src: 'ECB 2026-12-14' },
+  JPY: { perEur: 174.07, src: 'ECB 2026-12-14' },
+  KWD: { perEur: 0.3370, src: 'indicative (open.er-api cross 2026-12-15; KWD basket peg ~3.19 USD)' },
+  THB: { perEur: 36.628, src: 'ECB 2026-12-14' },
+  SGD: { perEur: 1.3968, src: 'ECB 2026-12-14' },
+  MYR: { perEur: 4.4887, src: 'ECB 2026-12-14' },
+  COP: { perEur: 3772, src: 'cross (ECB EURUSD 1.0754 x BanRep TRM 3507.07, 2026-12-14)' },
+  CLP: { perEur: 1101, src: 'indicative (open.er-api cross 2026-12-15; BCCh/mindicador unreachable)' },
+  ARS: { perEur: 1750.20, src: 'BCRA reference 2026-12-14 (EUR 1750.1976)' },
+  AED: { perEur: 3.9494, src: 'cross (ECB EURUSD 1.0754 x 3.6725 peg)' },
+  QAR: { perEur: 3.9145, src: 'cross (ECB EURUSD 1.0754 x 3.64 peg)' },
+  RUB: { perEur: 89.8726, src: 'CBR official, in force 14 Dec 2026 (ECB suspended RUB)' },
 };
 
 export const USD_PER_EUR = FX['USD'].perEur;

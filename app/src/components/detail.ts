@@ -1,6 +1,7 @@
 import type { Market } from '../data/markets.ts';
 import { observationsFor, membersFor } from '../data/markets.ts';
 import { FX } from '../data/fx.ts';
+import { BASE_EUR } from '../data/markets.ts';
 import { fmtNum, fmtSignedPct, esc } from '../lib/format.ts';
 
 export function detailPanel(m: Market | undefined): string {
@@ -20,7 +21,7 @@ export function detailPanel(m: Market | undefined): string {
       <div><span>In euros</span><strong>${m.avgEur !== null ? '€' + fmtNum(m.avgEur) : '—'}</strong></div>
       <div><span>vs Naples</span><strong>${fmtSignedPct(m.overUnderPct)}</strong></div>
     </div>
-    ${fx && m.currency !== 'EUR' ? `<p class="fxline">€1 = ${fmtNum(fx.perEur)} ${m.currency} · ${esc(fx.src)}</p>` : ''}
+    ${fx && m.currency !== 'EUR' ? `<p class="fxline">${m.avgLocal !== null ? `Implied PPP €1 = ${fmtNum(m.avgLocal / BASE_EUR)} ${m.currency} vs market ` : 'Market '}€1 = ${fmtNum(fx.perEur)} ${m.currency} · ${esc(fx.src)}</p>` : ''}
     <h3>Observations</h3>
     ${obs.length ? `<ul class="obs">${obs.map(({ p, o }) => `<li>
       <strong>${esc(p.name)}</strong> <span class="conf ${o.confidence}">${o.confidence}</span>${o.includeInAverage === false ? ' <em>excluded from average</em>' : ''}<br>

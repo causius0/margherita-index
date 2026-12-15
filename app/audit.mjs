@@ -80,12 +80,14 @@ R.push(['detail_moscow_stats', (await page.evaluate(() => document.querySelector
 await page.click('#dclose');
 await page.waitForTimeout(300);
 R.push(['detail_after_close', (await page.evaluate(() => document.querySelector('#detail')?.textContent ?? '')).slice(0, 80)]);
+// Unpriced markets (e.g. UAE) are hidden from the table since 4b8cea9; assert that, then open a priced one.
+R.push(['uae_row_hidden', await page.evaluate(() => !Array.from(document.querySelectorAll('#data tbody tr')).some((t) => t.cells[0].textContent.includes('UAE')))]);
 await page.evaluate(() => {
-  const tr = Array.from(document.querySelectorAll('#data tbody tr')).find((t) => t.cells[0].textContent.includes('UAE'));
+  const tr = Array.from(document.querySelectorAll('#data tbody tr')).find((t) => t.cells[0].textContent.includes('Kuwait'));
   tr.click();
 });
 await page.waitForTimeout(400);
-R.push(['detail_uae', (await page.evaluate(() => document.querySelector('#detail')?.innerText ?? '')).replace(/\n/g, ' ').slice(0, 260)]);
+R.push(['detail_kuwait', (await page.evaluate(() => document.querySelector('#detail')?.innerText ?? '')).replace(/\n/g, ' ').slice(0, 260)]);
 
 // 6. wages math spot check (US row)
 const wages = await page.evaluate(() => {
